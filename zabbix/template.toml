@@ -1,0 +1,18 @@
+format = 1
+about = "Zabbix 8.0 LTS in containers on Fedora CoreOS, monitors other machines"
+user = "core"
+system = "coreos"   # sums is the list of the current images, the address of the image is in it
+sums = "https://builds.coreos.fedoraproject.org/streams/stable.json"
+min_disk = "15G"
+disk = "30G"
+memory = "4G"
+
+[app]
+name = "Zabbix"
+server = true       # other computers have to reach it: needs a bridged network
+setup = "setup.sh"
+status = "status.sh"
+done = "/root/zabbix-password"
+next = """
+It is starting and installs Zabbix by itself, that takes 1 to 5 minutes.
+Log in to see the progress, and later the web address and its password:"""

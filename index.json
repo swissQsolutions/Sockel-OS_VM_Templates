@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "templates": [
+    {
+      "name": "zabbix",
+      "about": "Zabbix 8.0 LTS in containers on Fedora CoreOS, monitors other machines",
+      "files": {
+        "template.toml": "2d0c257df34923d58df0a1667a11a9f80540a8495d4d5949f0700dabc73e71c4",
+        "setup.sh": "26de08a36fc14518ae579a6418e89d6a961153372b224973220b5b407cf7b5d4",
+        "status.sh": "800f13a1115a3f31c230a15211f3b5017d0ebe714b735a275895b81f071fbb5a"
+      }
+    }
+  ]
+}
