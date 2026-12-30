@@ -9,21 +9,21 @@ Systems that `hv vm create` can set up on Sockel OS, a small hypervisor.
 
 | Template | What it is |
 |---|---|
-| `zabbix` | Zabbix 8.0 LTS in containers on Fedora CoreOS, monitors other machines |
+| [zabbix](zabbix/README.md) | Zabbix 8.0 LTS in containers on Fedora CoreOS, monitors other machines |
 
-## zabbix
-
-It is a Fedora CoreOS that sets up Zabbix 8.0 LTS by itself: PostgreSQL, server,
-agent 2 and the web page with nginx, each in a container (Podman, managed by systemd). It takes one
-to five minutes. The login on its console (user `core`) shows the address and the password. The
-web page has HTTPS with a certificate of its own. Other computers have to reach it, so it needs a
-bridged network. CoreOS updates itself at night from Saturday to Sunday, the containers on request:
-`sudo podman auto-update`.
+What a template needs, how to use it and what to do when something does not work is in its own README.
 
 ## A template of your own
 
-A folder with the name of the template and a `template.toml` in it. Try it on a machine with
-`hv template install /path/to/folder`.
+A folder with the name of the template and in it:
+
+| File | |
+|---|---|
+| `README.md` | size, login, how to use it, what to do when something does not work |
+| `template.toml` | the settings, see below |
+| `setup.sh`, `status.sh` | only if the VM installs something by itself |
+
+Try it on a machine with `hv template install /path/to/folder`.
 
     format = 1
     about = "Arch Linux"                # one line for the list
@@ -44,7 +44,7 @@ A folder with the name of the template and a `template.toml` in it. Try it on a 
     done = "/root/zabbix-password"      # file that exists when everything works
     next = "What to tell after it was created"
 
-Other files than `template.toml` and the two scripts are not installed.
+Only `template.toml` and the two scripts are installed on the machine.
 
 After every change:
 

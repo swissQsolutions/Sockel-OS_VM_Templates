@@ -9,6 +9,9 @@ for d in sorted(p.parent for p in here.glob("*/template.toml")):
     t = tomllib.loads((d / "template.toml").read_text())
     assert re.fullmatch(r"[a-z0-9][a-z0-9-]{0,31}", d.name), f"{d.name}: bad name"
     assert t["format"] == 1, f"{d.name}: format"
+    readme = d / "README.md"
+    assert readme.exists() and readme.read_text().startswith(f"# {d.name}\n"), f"{d.name}: needs a README.md that starts with \"# {d.name}\""
+    assert f"({d.name}/README.md)" in (here / "README.md").read_text(), f"{d.name}: missing in the table of README.md"
     scripts = [t["app"]["setup"], t["app"]["status"]] if "app" in t else []
     for s in scripts:
         subprocess.run(["bash", "-n", d / s], check=True)
