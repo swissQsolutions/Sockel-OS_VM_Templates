@@ -1,0 +1,39 @@
+format = 1
+about = "OPNsense 26.7, a firewall and router with a web page"
+user = "root"
+system = "ready"    # installed already, FreeBSD without cloud-init
+url = "https://pkg.opnsense.org/releases/26.7/OPNsense-26.7-nano-amd64.img.bz2"
+sums = "https://pkg.opnsense.org/releases/26.7/OPNsense-26.7-checksums-amd64.sha256"
+# Hash of the password "opnsense" that everybody knows. hv replaces it in the image, before the first start.
+known_password = "$2y$10$YRVoF4SgskIsrXOvOQjGieB9XqHPRra9R7d80B3BZdbY/j21TwBfS"
+min_disk = "8G"
+disk = "16G"
+memory = "2G"
+bios = true         # this image does not start through UEFI
+router = true       # passes on what others send, and is their DHCP server
+next = """
+It is starting, that takes about a minute. Press no key on the console before "login:" appears,
+or OPNsense asks how to set up its network cards. Then log in as root with this password, there or
+on the web page: https://10.69.0.1/ from a VM in the network of LAN."""
+
+# LAN is 10.69.0.0/24. The usual 192.168.1.0/24 is that of many home networks, and the same on both sides does not work.
+[[replace]]
+old = "<ipaddr>192.168.1.1</ipaddr>"
+new = "<ipaddr>10.69.0.1</ipaddr>"
+
+[[replace]]
+old = "<start_addr>192.168.1.100</start_addr>"
+new = "<start_addr>10.69.0.100</start_addr>"
+
+[[replace]]
+old = "<end_addr>192.168.1.199</end_addr>"
+new = "<end_addr>10.69.0.199</end_addr>"
+
+# OPNsense takes the first card for LAN and the second for WAN
+[[networks]]
+name = "LAN"
+mode = "private"
+
+[[networks]]
+name = "WAN"
+mode = "bridge"

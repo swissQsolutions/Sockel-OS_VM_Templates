@@ -2,6 +2,13 @@
   "format": 1,
   "templates": [
     {
+      "name": "opnsense",
+      "about": "OPNsense 26.7, a firewall and router with a web page",
+      "files": {
+        "template.toml": "2efb2cb4a45ab049d88b63277f5cab92d9237196a86d0fa1803f78d79ccd0c9a"
+      }
+    },
+    {
       "name": "zabbix",
       "about": "Zabbix 8.0 LTS in containers on Fedora CoreOS, monitors other machines",
       "files": {
